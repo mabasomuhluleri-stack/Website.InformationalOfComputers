@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>ME_EN</title>
 </head>
 <style>
     *{
@@ -40,6 +40,10 @@
     }
     nav{
         margin: 5px;
+        position: sticky;
+        top: 0;
+        background-color: black;
+        padding: 5px;
     }
     .active{
         display: block;
@@ -67,57 +71,72 @@
         padding: 0px;
     }
     .cards {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        margin: 10px 5px;
         padding: 0px;
-        margin: 5px;
     }
     article{
         background-color: #2F4262;
         margin: 0px;
-        border-radius: 10px;
         text-align: center;
+        border: 2px solid orange;
+        height: 260px;
     }
     .ca{
-		  background-image: url("ca.png");
-		  background-size: cover;
-		  background-position: center;
-		  background-repeat: no-repeat;
-		  margin: 0px;
-		  padding: 0px;
-		  color: grey;
+        background-image: url("ca.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin: 0px;
+        padding: 0px;
+        color: grey;
     }
     .wd{
-		  background-image: url("wd.png");
-		  background-size: cover;
-		  background-position: center;
-		  background-repeat: no-repeat;
-		  margin: 0px;
-		  padding: 0px;
-		  color: grey;
-		  height: 250px;
+        background-image: url("wd.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin: 0px;
+        padding: 0px;
+        color: white;
+        display: none;
     }
     .cs{
-		  background-image: url("cs.png");
-		  background-size: cover;
-		  background-position: center;
-		  background-repeat: no-repeat;
-		  margin: 0px;
-		  padding: 0px;
-		  color: grey;
+        background-image: url("cs.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin: 0px;
+        padding: 0px;
+        color: white;
+        display: none;
     }
     .sd{
-		  background-image: url("sa.png");
-		  background-size: cover;
-		  background-position: center;
-		  background-repeat: no-repeat;
-		  margin: 0px;
-		  padding: 0px;
-		  color: black;
-		  background-color: grey;
-		  height: 250px;
+        background-image: url("sa.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin: 0px;
+        padding: 0px;
+        color: black;
+        background-color: grey;
+        display: none;
     }
+    .card-controls {
+        display: flex;
+        justify-content: space-between;
+        margin: 8px 5px;
+    }
+    .card-controls button {
+        background-color: black;
+        border: 2px solid orange;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        width: 50px;
+        height: 32px;
+        border-radius: 0px;
+    }
+
     #donate.active{
         display: flex;
         flex-direction: column;
@@ -138,26 +157,37 @@
 		  background-repeat: no-repeat;
 		  margin: 0px;
 		  padding: 0px;
-		  color: black;
+		  color: white;
 		  background-color: grey;
 		  height: 250px;
     }
-   body.light,
-body.light .container,
-body.light nav button,
-body.light #donate input {
+   body.light, body.light nav, 
+body.light nav button, body.light #website,  #donate input {
     background-color: white;
-    color: orange;
+    color: black;
+    }
+    body.light .container #donate, #settings{
+        background-color: white;
+        color: black;
+    }
+    body.light .container{
+        background-color: white;
+    }
+    body.light nav{
+        background-color: white;
+        color: black;
     }
     #settings button{
-        display: flex;
-        align-self: center;
-        justify-self: center;
-        margin: auto;
+        margin: 5px;
         background-color: orange;
         border: 2px solid orange;
         color: white;
     }
+    #settings{
+        height: 500px;
+    }
+    
+    
 </style>
 <body>
     <div class="container">
@@ -175,35 +205,39 @@ body.light #donate input {
                 <h4>Explore</h4>
                 <p>Choose a series you want to learn below or explore the website using the navigation bar</p>
                 <br>
-                <div class="cards">
-                    
-                    <article class="ca">
-                        <span>
-                        <h3></h3>
-                        <br>
-                        <p></p>
-                        </span>
-                    </article>
-                    
-                    <article class="wd">
-                        <h3>Website Development</h3>
-                        <br>
-                        <button onclick="showPage('website')">Learn</button>
-                    </article>
-                    
-                    <article class="sd">
-                        <h3></h3>
-                        <br>
-                        <p></p>
-                    </article>
-                    
-                    <article class="cs">
-                        <h3></h3>
-                        <br>
-                        <p></p>
-                    </article>
-                    
-                </div>
+                        <div class="cards">
+                <article id="card1" class="ca">
+                    <span>
+                    <h3></h3>
+                    <br>
+                    <p></p>
+                    </span>
+                </article>
+                
+                <article id="card2" class="wd">
+                    <h3>Website Development</h3>
+                    <br>
+                    <button onclick="showPage('website')">Learn</button>
+                </article>
+                
+                <article id="card3" class="sd">
+                    <h3></h3>
+                    <br>
+                    <p></p>
+                </article>
+                
+                <article id="card4" class="cs">
+                    <h3>Cyber Security</h3>
+                    <br>
+                    <p></p>
+                </article>
+            </div>
+
+            <div class="card-controls">
+                <button onclick="changeCard(-1)">&lt;</button>
+                <button onclick="changeCard(1)">&gt;</button>
+            </div>
+
         </section>
         
         <section id="about">
@@ -212,9 +246,9 @@ body.light #donate input {
                 <li>Developers: Muhluleri</li>
                 <li>Source: GitHub</li>
                 <li>Coding Languages:HTML, CSS & JS</li>
-                <li>Date of release:</li>
+                <li>Date of release:19 November 2026</li>
                 <li>Date of Development: 20 November 2026</li>
-                <li>Contact: 062 504 8036</li>
+                <li>Contact: moonlighten@gmail.com</li>
             </ul>
         </section>
         
@@ -225,6 +259,7 @@ body.light #donate input {
         </section>
         <section id="settings">
             <button onclick="changecolor('.container')">Theme</button>
+            Still in construction!
         </section>
         
         <section id="website">
@@ -275,7 +310,31 @@ body.light #donate input {
     function changecolor(){
         document.body.classList.toggle('light');
 }
-</script>
+
+    let currentCard = 1;
+
+    function changeCard(step) {
+        currentCard = currentCard + step;
+
+        if (currentCard > 4) {
+            currentCard = 1;
+        }
+        if (currentCard < 1) {
+            currentCard = 4;
+        }
+
+        document.getElementById("card1").style.display = "none";
+        document.getElementById("card2").style.display = "none";
+        document.getElementById("card3").style.display = "none";
+        document.getElementById("card4").style.display = "none";
+
+        if (currentCard == 1) document.getElementById("card1").style.display = "block";
+        if (currentCard == 2) document.getElementById("card2").style.display = "block";
+        if (currentCard == 3) document.getElementById("card3").style.display = "block";
+        if (currentCard == 4) document.getElementById("card4").style.display = "block";
+    }
+
+    </script>
 
 </body>
 </html>
